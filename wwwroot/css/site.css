@@ -1,0 +1,282 @@
+/* GoI Gym Management System - Custom CSS Variables & Layout */
+:root {
+  --goi-saffron: #FF9933;
+  --goi-white: #FFFFFF;
+  --goi-green: #138808;
+  --goi-navy: #000080;
+  
+  --primary-color: #0b3c5d;
+  --primary-hover: #072b43;
+  --accent-color: #ffd23f;
+  --dark-color: #1d2731;
+  --light-bg: #f5f7fa;
+  --card-bg: #ffffff;
+  
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --border-radius: 8px;
+  --transition-speed: 0.25s;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--light-bg);
+  color: var(--dark-color);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header & Tricolor Stripe */
+.tricolor-stripe {
+  height: 5px;
+  background: linear-gradient(to right, var(--goi-saffron) 33.3%, var(--goi-white) 33.3%, var(--goi-white) 66.6%, var(--goi-green) 66.6%);
+  width: 100%;
+}
+
+.goi-header {
+  background-color: #ffffff;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.goi-logo-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px 0;
+}
+
+.goi-emblem-placeholder {
+  width: 40px;
+  height: 50px;
+  background: radial-gradient(circle, var(--goi-navy) 20%, transparent 20%), 
+              linear-gradient(var(--goi-saffron) 30%, var(--goi-white) 30%, var(--goi-white) 70%, var(--goi-green) 70%);
+  border-radius: 4px;
+  border: 1px solid #cbd5e0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 8px;
+  color: var(--goi-navy);
+  text-align: center;
+}
+
+.goi-title {
+  color: var(--goi-navy);
+  font-weight: 800;
+  font-size: 1.4rem;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.goi-subtitle {
+  color: #718096;
+  font-size: 0.8rem;
+  margin: 0;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* Navbar */
+.navbar-goi {
+  background-color: var(--primary-color) !important;
+  border-bottom: 3px solid var(--goi-saffron);
+}
+
+.navbar-goi .navbar-brand {
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.navbar-goi .navbar-brand,
+.navbar-goi .nav-link {
+  color: #ffffff !important;
+  font-weight: 500;
+  transition: color var(--transition-speed);
+}
+
+.navbar-goi .nav-link:hover {
+  color: var(--goi-saffron) !important;
+}
+
+.navbar-goi .nav-link.active {
+  color: var(--goi-saffron) !important;
+  font-weight: 600;
+}
+
+/* Auth Cards */
+.auth-container {
+  max-width: 480px;
+  margin: 3rem auto;
+}
+
+.card-goi {
+  background: var(--card-bg);
+  border: 1px solid #cbd5e0;
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.card-goi:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+}
+
+.card-goi-header {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+  color: #ffffff;
+  border-top-left-radius: calc(var(--border-radius) - 1px);
+  border-top-right-radius: calc(var(--border-radius) - 1px);
+  padding: 1.5rem;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.25rem;
+  border-bottom: 4px solid var(--goi-saffron);
+}
+
+/* Forms */
+.form-label {
+  font-weight: 600;
+  color: #2d3748;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+
+.form-control {
+  border-radius: 6px;
+  border: 1.5px solid #cbd5e0;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.95rem;
+  transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.form-control:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(11, 60, 93, 0.15);
+  outline: none;
+}
+
+/* Buttons */
+.btn-goi-primary {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 0.65rem 1.25rem;
+  border-radius: 6px;
+  border: none;
+  transition: background-color var(--transition-speed), transform var(--transition-speed);
+}
+
+.btn-goi-primary:hover {
+  background-color: var(--primary-hover);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-goi-secondary {
+  background-color: #edf2f7;
+  color: var(--dark-color);
+  font-weight: 600;
+  padding: 0.65rem 1.25rem;
+  border-radius: 6px;
+  border: 1px solid #cbd5e0;
+  transition: background-color var(--transition-speed);
+}
+
+.btn-goi-secondary:hover {
+  background-color: #e2e8f0;
+  color: var(--dark-color);
+}
+
+/* Custom Accessible focus states */
+.btn:focus, .form-control:focus, .form-check-input:focus, a:focus {
+  outline: 2px solid var(--goi-saffron) !important;
+  outline-offset: 2px;
+}
+
+/* Alerts */
+.alert-goi-error {
+  background-color: #fff5f5;
+  border-left: 4px solid #e53e3e;
+  color: #c53030;
+  font-size: 0.9rem;
+  border-radius: 4px;
+}
+
+.alert-goi-success {
+  background-color: #f0fff4;
+  border-left: 4px solid var(--goi-green);
+  color: #22543d;
+  font-size: 0.9rem;
+  border-radius: 4px;
+}
+
+.alert-goi-info {
+  background-color: #ebf8ff;
+  border-left: 4px solid var(--goi-navy);
+  color: #2b6cb0;
+  font-size: 0.9rem;
+  border-radius: 4px;
+}
+
+/* Footer styling */
+.footer-goi {
+  background-color: var(--dark-color);
+  color: #a0aec0;
+  padding: 1.5rem 0;
+  font-size: 0.85rem;
+  margin-top: auto;
+  border-top: 4px solid var(--goi-green);
+}
+
+.footer-goi a {
+  color: #ffffff;
+  text-decoration: none;
+  transition: color var(--transition-speed);
+}
+
+.footer-goi a:hover {
+  color: var(--goi-saffron);
+}
+
+/* Password eye toggler */
+.password-toggle-container {
+  position: relative;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #718096;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+/* Dashboard Cards */
+.stat-card {
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  padding: 1.25rem;
+  background: #fff;
+  transition: transform 0.2s;
+}
+.stat-card:hover {
+  transform: translateY(-2px);
+}
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+.stat-label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #718096;
+}

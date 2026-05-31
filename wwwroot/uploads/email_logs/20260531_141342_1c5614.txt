@@ -1,0 +1,4 @@
+To: negdjai@gmail.com
+Subject: GMS Account Verification - OTP
+Body:
+<h3>Welcome to GoI Gym Management System</h3><p>Your OTP for verification is <b>520841</b>. It is valid for 15 minutes.</p>

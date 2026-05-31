@@ -1,0 +1,20 @@
+@model GoIGymMS.Models.Entities.QrPass?
+@{
+    ViewData["Title"] = "Digital Pass";
+}
+<div class="card card-goi mx-auto" style="max-width:620px">
+    <div class="card-goi-header">Digital Gym Pass</div>
+    <div class="card-body p-4 text-center">
+    @if (Model == null)
+    {
+        <div class="alert alert-goi-info">No active digital pass is available. A pass is generated after payment approval.</div>
+    }
+    else
+    {
+        <img src="@Model.QrImagePath" alt="Gym pass QR code" class="img-fluid border p-2 mb-3" style="max-width:260px" />
+        <h2 class="h5">@Model.Member?.EmployeeName</h2>
+        <p class="mb-1">Valid until <strong>@Model.ValidityDate.ToString("dd MMM yyyy")</strong></p>
+        <a asp-action="DownloadPass" class="btn btn-goi-primary mt-3">Download PDF Pass</a>
+    }
+    </div>
+</div>

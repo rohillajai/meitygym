@@ -1,0 +1,4 @@
+To: staff@gms.gov.in
+Subject: GMS Password Reset Request
+Body:
+<h3>GMS Password Reset</h3><p>Your OTP to reset password is <b>123456</b>. It is valid for 15 minutes.</p>

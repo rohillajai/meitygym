@@ -1,0 +1,18 @@
+# .NET build output
+bin/
+obj/
+
+# Rider / VS / VSCode
+.vs/
+.idea/
+*.user
+*.suo
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# User-specific app settings overrides
+appsettings.*.local.json
