@@ -18,8 +18,6 @@ FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS final
 WORKDIR /app
 COPY --from=build /app/publish ./
 
-# Listen on 8080 (most PaaS platforms route here; override with PORT/ASPNETCORE_URLS if needed)
-ENV ASPNETCORE_URLS=http://+:8080
+# Bind to the platform-provided $PORT (Railway/Render inject it); fall back to 8080 locally
 EXPOSE 8080
-
-ENTRYPOINT ["dotnet", "GoIGymMS.dll"]
+ENTRYPOINT ["sh", "-c", "ASPNETCORE_URLS=http://+:${PORT:-8080} dotnet GoIGymMS.dll"]
