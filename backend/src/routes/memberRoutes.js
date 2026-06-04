@@ -5,6 +5,7 @@ import { z } from "zod";
 import { query, withTransaction } from "../config/db.js";
 import { requireRole } from "../middleware/auth.js";
 import { audit } from "../services/auditService.js";
+import { asyncHandler } from "../middleware/asyncHandler.js";
 
 const router = Router();
 const upload = multer({
@@ -26,7 +27,7 @@ async function currentMember(userId) {
   return member;
 }
 
-router.get("/profile", requireRole("Member"), async (req, res) => {
+router.get("/profile", requireRole("Member"), asyncHandler(async (req, res) => {
   const member = await currentMember(req.session.user.id);
   const [memberships, allocations, passes] = await Promise.all([
     query("SELECT * FROM memberships WHERE member_id = :memberId ORDER BY created_at DESC", { memberId: member.id }),
@@ -39,9 +40,9 @@ router.get("/profile", requireRole("Member"), async (req, res) => {
     query("SELECT * FROM qr_passes WHERE member_id = :memberId AND is_active = 1 ORDER BY created_at DESC LIMIT 1", { memberId: member.id })
   ]);
   res.json({ member, memberships, allocations, pass: passes[0] || null });
-});
+}));
 
-router.post("/payments", requireRole("Member"), upload.single("receipt"), async (req, res) => {
+router.post("/payments", requireRole("Member"), upload.single("receipt"), asyncHandler(async (req, res) => {
   const input = z.object({
     membershipType: z.enum(["Monthly", "Quarterly", "HalfYearly", "Annual"]),
     utrNumber: z.string().min(4).max(100),
@@ -76,9 +77,9 @@ router.post("/payments", requireRole("Member"), upload.single("receipt"), async 
 
   await audit(req.session.user.id, "PAYMENT_SUBMITTED", req.ip, `UTR: ${input.utrNumber}, Plan: ${input.membershipType}`);
   res.status(201).json({ message: "Payment details submitted successfully. Gym staff will verify your payment manually." });
-});
+}));
 
-router.post("/slots/:slotId", requireRole("Member"), async (req, res) => {
+router.post("/slots/:slotId", requireRole("Member"), asyncHandler(async (req, res) => {
   const slotId = Number(req.params.slotId);
   const member = await currentMember(req.session.user.id);
 
@@ -117,6 +118,6 @@ router.post("/slots/:slotId", requireRole("Member"), async (req, res) => {
 
   await audit(req.session.user.id, "SLOT_SELECTION", req.ip, `SlotId: ${slotId}, Status: ${result}`);
   res.json({ message: result === "Allocated" ? "Your gym slot has been allocated." : "The slot is full. You have been added to the waitlist.", status: result });
-});
+}));
 
 export default router;

@@ -5,6 +5,7 @@ import { query, withTransaction } from "../config/db.js";
 import { audit } from "../services/auditService.js";
 import { sendEmail } from "../services/emailService.js";
 import { hashPassword, verifyPassword } from "../utils/password.js";
+import { asyncHandler } from "../middleware/asyncHandler.js";
 
 const router = Router();
 
@@ -49,7 +50,7 @@ router.get("/me", (req, res) => {
   res.json({ user: req.session.user || null });
 });
 
-router.post("/login", async (req, res) => {
+router.post("/login", asyncHandler(async (req, res) => {
   const input = loginSchema.parse(req.body);
   const [user] = await query(
     `SELECT u.*, r.name AS role_name
@@ -82,9 +83,9 @@ router.post("/login", async (req, res) => {
   await createSession(req, user, input.rememberMe);
   await audit(user.id, "USER_LOGIN", req.ip);
   res.json({ user: req.session.user });
-});
+}));
 
-router.post("/verify-otp", async (req, res) => {
+router.post("/verify-otp", asyncHandler(async (req, res) => {
   const input = z.object({ employeeCode: z.string(), otpCode: z.string().length(6) }).parse(req.body);
   const [user] = await query(
     `SELECT * FROM users
@@ -97,9 +98,9 @@ router.post("/verify-otp", async (req, res) => {
   await query("UPDATE users SET is_email_verified = 1, otp_code = NULL, otp_expiry = NULL WHERE id = :id", { id: user.id });
   await audit(user.id, "EMAIL_VERIFICATION_SUCCESS", req.ip);
   res.json({ message: "Email verified successfully. You can now sign in." });
-});
+}));
 
-router.post("/register", async (req, res) => {
+router.post("/register", asyncHandler(async (req, res) => {
   const input = registerSchema.parse(req.body);
   const password = await hashPassword(input.password);
   const code = otp();
@@ -145,14 +146,14 @@ router.post("/register", async (req, res) => {
   await sendEmail(input.email, "GMS Account Verification - OTP", `<p>Your OTP is <b>${code}</b>. It is valid for 15 minutes.</p>`);
   await audit(result.userId, "USER_REGISTERED", req.ip, `GymNumber: ${result.gymNumber}`);
   res.status(201).json({ message: "Registration submitted. Verify your email OTP to continue.", employeeCode: input.employeeCode });
-});
+}));
 
-router.post("/logout", async (req, res) => {
+router.post("/logout", asyncHandler(async (req, res) => {
   const user = req.session.user;
   if (user) {
     await audit(user.id, "USER_LOGOUT", req.ip);
   }
   req.session.destroy(() => res.json({ message: "Signed out successfully." }));
-});
+}));
 
 export default router;

@@ -1,10 +1,11 @@
 import { Router } from "express";
 import { query } from "../config/db.js";
 import { requireAuth } from "../middleware/auth.js";
+import { asyncHandler } from "../middleware/asyncHandler.js";
 
 const router = Router();
 
-router.get("/summary", requireAuth, async (_req, res) => {
+router.get("/summary", requireAuth, asyncHandler(async (_req, res) => {
   const [[totals], slots, payments] = await Promise.all([
     query(
       `SELECT
@@ -34,6 +35,6 @@ router.get("/summary", requireAuth, async (_req, res) => {
   ]);
 
   res.json({ totals, slots, recentPayments: payments });
-});
+}));
 
 export default router;

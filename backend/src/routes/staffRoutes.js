@@ -5,10 +5,11 @@ import { requireRole } from "../middleware/auth.js";
 import { audit } from "../services/auditService.js";
 import { sendEmail } from "../services/emailService.js";
 import { saveQrPass } from "../services/qrService.js";
+import { asyncHandler } from "../middleware/asyncHandler.js";
 
 const router = Router();
 
-router.get("/payments/pending", requireRole("Staff", "Admin"), async (_req, res) => {
+router.get("/payments/pending", requireRole("Staff", "Admin"), asyncHandler(async (_req, res) => {
   const payments = await query(
     `SELECT ms.id AS membershipId, ms.membership_type AS membershipType, ms.status AS membershipStatus,
       p.id AS paymentId, p.utr_number AS utrNumber, p.bank_name AS bankName, p.amount_paid AS amountPaid,
@@ -22,9 +23,9 @@ router.get("/payments/pending", requireRole("Staff", "Admin"), async (_req, res)
      ORDER BY p.created_at`
   );
   res.json({ payments });
-});
+}));
 
-router.post("/payments/:membershipId/approve", requireRole("Staff", "Admin"), async (req, res) => {
+router.post("/payments/:membershipId/approve", requireRole("Staff", "Admin"), asyncHandler(async (req, res) => {
   const membershipId = Number(req.params.membershipId);
   const { remarks } = z.object({ remarks: z.string().max(500).optional() }).parse(req.body);
 
@@ -78,9 +79,9 @@ router.post("/payments/:membershipId/approve", requireRole("Staff", "Admin"), as
   await audit(req.session.user.id, "PAYMENT_APPROVED", req.ip, `MembershipId: ${membershipId}, UTR: ${result.utrNumber}`);
   await sendEmail(result.email, "GMS Membership Approved", `<p>Your membership plan <b>${result.membership_type}</b> has been approved.</p>`);
   res.json({ message: `Membership application for ${result.employeeName} has been approved.` });
-});
+}));
 
-router.post("/payments/:membershipId/reject", requireRole("Staff", "Admin"), async (req, res) => {
+router.post("/payments/:membershipId/reject", requireRole("Staff", "Admin"), asyncHandler(async (req, res) => {
   const membershipId = Number(req.params.membershipId);
   const { remarks } = z.object({ remarks: z.string().min(3).max(500) }).parse(req.body);
 
@@ -116,9 +117,9 @@ router.post("/payments/:membershipId/reject", requireRole("Staff", "Admin"), asy
   await audit(req.session.user.id, "PAYMENT_REJECTED", req.ip, `MembershipId: ${membershipId}, UTR: ${result.utrNumber}, Reason: ${remarks}`);
   await sendEmail(result.email, "GMS Membership Application Rejected", `<p>Your payment details were rejected due to: <b>${remarks}</b>.</p>`);
   res.json({ message: `Membership application for ${result.employeeName} has been rejected.` });
-});
+}));
 
-router.get("/slots", requireRole("Staff", "Admin", "Member"), async (_req, res) => {
+router.get("/slots", requireRole("Staff", "Admin", "Member"), asyncHandler(async (_req, res) => {
   const slots = await query(
     `SELECT s.id, s.name, s.start_time AS startTime, s.end_time AS endTime, s.capacity,
       s.waitlist_capacity AS waitlistCapacity, s.is_active AS isActive,
@@ -130,9 +131,9 @@ router.get("/slots", requireRole("Staff", "Admin", "Member"), async (_req, res) 
      ORDER BY s.start_time`
   );
   res.json({ slots });
-});
+}));
 
-router.post("/slots", requireRole("Staff", "Admin"), async (req, res) => {
+router.post("/slots", requireRole("Staff", "Admin"), asyncHandler(async (req, res) => {
   const input = z.object({
     id: z.number().optional(),
     name: z.string().min(2).max(50),
@@ -160,6 +161,6 @@ router.post("/slots", requireRole("Staff", "Admin"), async (req, res) => {
 
   await audit(req.session.user.id, "SLOT_SAVED", req.ip, `Slot: ${input.name}`);
   res.json({ message: "Slot configuration saved." });
-});
+}));
 
 export default router;
