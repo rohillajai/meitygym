@@ -16,3 +16,12 @@ obj/
 
 # User-specific app settings overrides
 appsettings.*.local.json
+
+# Node / React build output
+node_modules/
+frontend/dist/
+backend/uploads/
+
+# Environment files
+.env
+backend/.env

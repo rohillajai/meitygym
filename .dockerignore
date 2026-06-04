@@ -1,8 +1,10 @@
-bin/
-obj/
+node_modules/
+**/node_modules/
+frontend/dist/
 .git/
 .vs/
 .idea/
 *.user
 **/.DS_Store
+**/.env
 Database/backup.sql
