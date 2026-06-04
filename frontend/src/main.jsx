@@ -111,7 +111,7 @@ function App() {
             )}
           </div>
           {user && (
-            <button className="btn btn-sm btn-outline-light" type="button" onClick={logout}>
+            <button className="logout-btn" type="button" onClick={logout}>
               <LogOut size={16} aria-hidden="true" /> Logout
             </button>
           )}
